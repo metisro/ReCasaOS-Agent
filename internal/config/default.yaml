@@ -1,0 +1,17 @@
+# Optional constraint on the enrolled HTTPS address. Empty until configured.
+master_url: ""
+log_level: info
+
+# Read-only system measurements for the Fleet overview.
+system_enabled: true
+# Inventory only. Access to the Docker socket is root-equivalent.
+docker_enabled: false
+storage_enabled: false
+updates_enabled: false
+
+# Local ceilings from the ReCasaOS v0.5.352 Fleet contract.
+dial_timeout_seconds: 15
+request_timeout_seconds: 60
+slow_timeout_seconds: 300
+max_in_flight: 16
+max_body_bytes: 4194304

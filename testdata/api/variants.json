@@ -1,0 +1,138 @@
+{
+  "image_managed": {
+    "method": "GET",
+    "path": "/v1/sys/version/check",
+    "status": 200,
+    "evidence": "core",
+    "body": {
+      "success": 200,
+      "message": "ok",
+      "data": {
+        "current_version": "0.5.352",
+        "image_managed": true,
+        "need_update": false,
+        "version": {}
+      }
+    }
+  },
+  "second_sample": {
+    "method": "GET",
+    "path": "/v1/sys/utilization",
+    "status": 200,
+    "evidence": "ui-test-only",
+    "body": {
+      "success": 200,
+      "message": "ok",
+      "data": {
+        "cpu": {
+          "percent": 12.5,
+          "num": 4,
+          "temperature": 0,
+          "power": {
+            "timestamp": "1800000000",
+            "value": "0"
+          },
+          "freq": 0,
+          "model": "arm",
+          "per_core": [
+            10,
+            20,
+            10,
+            10
+          ]
+        },
+        "mem": {
+          "total": 2147483648,
+          "available": 1342177280,
+          "used": 805306368,
+          "free": 402653184,
+          "usedPercent": 37.5
+        },
+        "net": [
+          {
+            "name": "eth0",
+            "bytesSent": 45000,
+            "bytesRecv": 100000,
+            "packetsSent": 75,
+            "packetsRecv": 150,
+            "errin": 0,
+            "errout": 0,
+            "dropin": 0,
+            "dropout": 0,
+            "fifoin": 0,
+            "fifoout": 0,
+            "state": "up",
+            "time": 1800000015,
+            "default": true
+          }
+        ],
+        "sys_disk": {
+          "size": 10737418240,
+          "used": 3221225472
+        }
+      }
+    }
+  },
+  "grid_unavailable": {
+    "method": "GET",
+    "path": "/v2/app_management/web/appgrid",
+    "status": 501,
+    "evidence": "agent-policy",
+    "body": {
+      "message": "App inventory unsupported"
+    }
+  },
+  "vm_ui_only": {
+    "method": "GET",
+    "path": "/v2/virt_management/vms",
+    "status": 200,
+    "evidence": "ui-test-only",
+    "body": {
+      "data": [
+        {
+          "id": "vm-1",
+          "title": "Debian",
+          "state": "running",
+          "vcpus": 2,
+          "memory_mib": 2048,
+          "os": "debian12"
+        }
+      ]
+    }
+  },
+  "packages_disabled": {
+    "method": "GET",
+    "path": "/v1/sys/packages",
+    "status": 200,
+    "evidence": "agent-policy",
+    "body": {
+      "success": 200,
+      "message": "ok",
+      "data": {
+        "supported": false,
+        "reason": "Package provider disabled",
+        "updates": [],
+        "count": 0,
+        "reboot_required": false
+      }
+    }
+  },
+  "backup_unavailable": {
+    "method": "GET",
+    "path": "/v2/app_management/backup/runs",
+    "status": 404,
+    "evidence": "agent-policy",
+    "body": {
+      "message": "Backup provider unavailable"
+    }
+  },
+  "mutation_denied": {
+    "method": "PUT",
+    "path": "/v1/sys/state/restart",
+    "status": 501,
+    "evidence": "agent-policy",
+    "body": {
+      "message": "Operation unsupported"
+    }
+  }
+}

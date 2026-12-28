@@ -1,0 +1,46 @@
+[Unit]
+Description=ReCasaOS Fleet member
+Wants=network-online.target
+After=network-online.target tailscaled.service docker.service
+ConditionPathExists=/var/lib/recasaos-agent/identity.json
+ConditionPathExists=!/var/lib/recasaos-agent/leave.request
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+ExecStartPre=/usr/local/bin/recasaos-agent check-config
+ExecStart=/usr/local/bin/recasaos-agent resume
+Restart=on-failure
+RestartSec=15s
+TimeoutStopSec=20s
+UMask=0077
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=120
+LimitCORE=0
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ReadWritePaths=/var/lib/recasaos-agent/history
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ProtectClock=yes
+ProtectKernelLogs=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=~@mount
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,99 @@
+{
+  "hello": {
+    "t": "hello",
+    "hostname": "fixture-arm64",
+    "version": "0.0.0-test"
+  },
+  "exchanges": [
+    {
+      "name": "os-success",
+      "request": {
+        "t": "req",
+        "id": "0000000000000004",
+        "method": "GET",
+        "path": "/v1/sys/os",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "t": "res",
+        "id": "0000000000000004",
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "eyJzdWNjZXNzIjoyMDAsIm1lc3NhZ2UiOiJvayIsImRhdGEiOnsiaWQiOiJ1YnVudHUiLCJ2ZXJzaW9uX2lkIjoiMjQuMDQiLCJjb2RlbmFtZSI6Im5vYmxlIiwicHJldHR5X25hbWUiOiJBcm1iaWFuIDI2LjExIE5vYmxlIiwiYXJjaCI6ImFybTY0Iiwia25vd24iOmZhbHNlLCJ2YXJpYW50IjoiYXJtYmlhbiIsInN1cHBvcnQiOnsic3RhdGUiOiJ1bmtub3duIn19fQ=="
+      }
+    },
+    {
+      "name": "busy",
+      "request": {
+        "t": "req",
+        "id": "0000000000000001",
+        "method": "GET",
+        "path": "/v1/sys/os",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "t": "res",
+        "id": "0000000000000001",
+        "status": 503,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "eyJtZXNzYWdlIjoidG9vIG1hbnkgcmVxdWVzdHMgaW4gZmxpZ2h0IGZvciB0aGlzIGJveCJ9"
+      }
+    },
+    {
+      "name": "denied-synthetic-input",
+      "request": {
+        "t": "req",
+        "id": "0000000000000002",
+        "method": "GET",
+        "path": "/unsupported",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "t": "res",
+        "id": "0000000000000002",
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "eyJtZXNzYWdlIjoidGhpcyByb3V0ZSBpcyBub3QgcmVsYXllZCJ9"
+      }
+    },
+    {
+      "name": "direct-no-handover",
+      "request": {
+        "t": "ctl",
+        "id": "0000000000000003",
+        "op": "abort",
+        "body": "eyJoaWQiOiJmaXh0dXJlIn0="
+      },
+      "response": {
+        "t": "res",
+        "id": "0000000000000003",
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "eyJtZXNzYWdlIjoidGhpcyBib3ggZm9sbG93cyBubyBtYXN0ZXIgb3ZlciBhIHJlbGF5In0="
+      }
+    }
+  ],
+  "probe_only_out_of_scope": [
+    {
+      "t": "hello",
+      "probe": true
+    },
+    {
+      "t": "probe"
+    }
+  ]
+}
