@@ -1,0 +1,60 @@
+name: Beta test results
+description: Share a successful or partial installation and what appeared in Fleet.
+title: "[Beta] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Omit codes, credentials, fingerprints, URLs,
+        IPs, hostnames, container details, screenshots, logs and state files.
+        For a reproducible problem, choose Bug report instead.
+  - type: input
+    id: versions
+    attributes:
+      label: Agent release and ReCasaOS master version
+      placeholder: "v0.0.24-beta.2 and v0.5.352"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Test environment
+      options:
+        - ARM64 hardware
+        - amd64 hardware
+        - ARM64 VM or emulator
+        - amd64 VM or emulator
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Device model and operating system
+      placeholder: "Raspberry Pi 4, Debian 12"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did you see in Fleet?
+      options:
+        - Online with OS, CPU and memory readings
+        - Online with missing readings
+        - Installed but offline
+        - Could not complete installation
+        - No Fleet connection tested
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What worked well or could be clearer?
+      description: Mention which guide you used and any steps you had to figure out.
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed private information and raw diagnostic output.
+          required: true
