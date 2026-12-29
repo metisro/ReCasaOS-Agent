@@ -1,0 +1,59 @@
+name: Bug report
+description: Describe an installation, connection or monitoring problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Report suspected security problems privately.
+        Omit codes, credentials, fingerprints, URLs, IPs, hostnames, container
+        details, screenshots, logs and state files. Use examples in place of real data.
+  - type: input
+    id: versions
+    attributes:
+      label: Agent release and ReCasaOS master version
+      placeholder: "v0.0.24-beta.2 and v0.5.352"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Architecture, OS and systemd version
+      placeholder: "ARM64 hardware, Ubuntu 24.04, systemd 255"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did the problem appear?
+      options:
+        - Download or checksum
+        - Direct enrollment or TLS
+        - Service installation or reconnect
+        - Dashboard or metrics
+        - Docker inventory
+        - Update, removal or restore
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Which guide and options did you use? Describe steps in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior
+      description: Include only a short redacted error if needed. No logs or attachments.
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed private information and raw diagnostic output.
+          required: true
