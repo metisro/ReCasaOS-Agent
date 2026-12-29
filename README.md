@@ -11,12 +11,23 @@ Linux ARM64 or amd64 member.
 
 ## Try it
 
-1. Read the [release notes](docs/RELEASE_NOTES.md) for platform coverage.
-2. Get the Linux archive matching `uname -m` and `SHA256SUMS`.
-   Confirm the digest through a trusted channel.
-3. Follow the [installation guide](docs/PUBLIC_BETA.md) to verify the
-   package, enter a fresh Direct code at the hidden prompt and check
-   the member in Fleet. The guide covers updates and reversible removal.
+For a new member, use the [quick start](docs/QUICK_START.md). The Bash
+commands choose the matching Linux archive, check its SHA-256 before
+extraction and run the verified installer. You need a trusted HTTPS
+master and a fresh Direct code. Enter the code only at the hidden prompt.
+The installed service runs as root under systemd.
+
+See the [full installation guide](docs/PUBLIC_BETA.md) for manual setup,
+optional settings, troubleshooting, updates and reversible removal.
+Check the [release notes](docs/RELEASE_NOTES.md) for platform coverage.
+
+## Share your results
+
+Open **Issues → New issue** in this repository. Choose **Beta test results**
+to tell us about your device and what appeared in Overview, or **Bug report**
+for a reproducible problem. Fresh installs on physical ARM64 boards are
+especially helpful. Keep codes, keys, fingerprints, addresses, screenshots,
+logs and state files private. Report suspected security problems privately.
 
 ## What Fleet can see
 
